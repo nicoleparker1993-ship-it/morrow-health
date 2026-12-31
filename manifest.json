@@ -8,7 +8,7 @@
   "theme_color": "#fff9f1",
   "icons": [
     {
-      "src": "/morrow-home-icon-v8.png?v=8",
+      "src": "/morrow-apple-touch-icon-v10.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
