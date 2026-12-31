@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9f1">
+  <title>Morrow — Your journey. Your pace.</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">morrow<span class="brand-dot">.</span></div>
+        <div class="tagline">your journey. your pace.</div>
+      </div>
+      <div class="date-switcher" aria-label="Choose day">
+        <button class="date-arrow" id="previousDay" type="button" aria-label="Previous day">‹</button>
+        <button class="date-pill" id="todayDate" type="button" aria-label="Choose date"></button>
+        <button class="date-arrow" id="nextDay" type="button" aria-label="Next day">›</button>
+        <input id="datePicker" class="date-picker" type="date" aria-label="Jump to a date">
+      </div>
+    </header>
+
+    <main id="appMain">
+      <section class="page active" id="page-today">
+        <div class="welcome">
+          <div>
+            <h1>Today, at your pace.</h1>
+          </div>
+          <div class="heart-mark">♡</div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">DAILY CALORIES</span>
+            <div class="calorie-number"><span id="todayCalories">0</span><small> kcal</small></div>
+            <p><span id="remainingCalories">—</span> remaining of your daily goal</p>
+          </div>
+          <div class="progress-ring" id="dailyRing"><div><strong id="ringPercent">0%</strong><span>of goal</span></div></div>
+        </div>
+        <section class="soft-card water-card" aria-labelledby="waterHeading">
+          <div class="section-heading water-heading"><div><span class="eyebrow">A LITTLE HYDRATION</span><h2 id="waterHeading">Your water today</h2></div><span class="water-total"><strong id="waterTotal">0</strong><small> / <span id="waterGoalLabel">2,000</span> mL</small></span></div>
+          <div class="water-progress-track" aria-hidden="true"><div class="water-progress-fill" id="waterProgressFill"></div></div>
+          <div class="water-glasses" id="waterGlasses" aria-label="Tap a glass to log water"></div>
+          <div class="water-actions"><span class="muted small" id="waterHint">Tap a glass to log 250 mL.</span><div class="water-buttons"><button class="water-adjust" id="waterUndo" type="button" aria-label="Remove 250 millilitres">− 250</button><button class="water-adjust add" id="waterAdd" type="button">＋ 250 mL</button></div></div>
+          <label class="water-goal-edit">Daily water goal <input id="waterGoal" type="number" min="250" max="6000" step="250" inputmode="numeric"> mL</label>
+        </section>
+
+        <section class="soft-card checkin-card" aria-labelledby="checkinHeading">
+          <div class="section-heading checkin-heading"><div><span class="eyebrow">A MOMENT FOR YOU</span><h2 id="checkinHeading">How are you today?</h2></div><span class="checkin-heart">♡</span></div>
+          <p class="muted checkin-intro">A little pause to check in with yourself. No right or wrong answers.</p>
+          <fieldset class="checkin-field"><legend>How are you feeling?</legend><div class="choice-row mood-choices">
+            <label class="choice"><input type="radio" name="checkinMood" value="Struggling"><span>😔</span><small>Struggling</small></label>
+            <label class="choice"><input type="radio" name="checkinMood" value="Not great"><span>😕</span><small>Not great</small></label>
+            <label class="choice"><input type="radio" name="checkinMood" value="Okay"><span>😐</span><small>Okay</small></label>
+            <label class="choice"><input type="radio" name="checkinMood" value="Good"><span>🙂</span><small>Good</small></label>
+            <label class="choice"><input type="radio" name="checkinMood" value="Great"><span>😊</span><small>Great</small></label>
+          </div></fieldset>
+          <fieldset class="checkin-field"><legend>How's your energy?</legend><div class="pill-choices">
+            <label><input type="radio" name="checkinEnergy" value="Very low"><span>Very low</span></label><label><input type="radio" name="checkinEnergy" value="Low"><span>Low</span></label><label><input type="radio" name="checkinEnergy" value="Okay"><span>Okay</span></label><label><input type="radio" name="checkinEnergy" value="Good"><span>Good</span></label><label><input type="radio" name="checkinEnergy" value="High"><span>High</span></label>
+          </div></fieldset>
+          <fieldset class="checkin-field"><legend>How did you sleep?</legend><div class="pill-choices">
+            <label><input type="radio" name="checkinSleep" value="Poorly"><span>Poorly</span></label><label><input type="radio" name="checkinSleep" value="Not great"><span>Not great</span></label><label><input type="radio" name="checkinSleep" value="Okay"><span>Okay</span></label><label><input type="radio" name="checkinSleep" value="Really well"><span>Really well</span></label>
+          </div></fieldset>
+          <label class="checkin-notes-label">Anything you'd like to remember? <span class="muted">Optional</span><textarea id="checkinNotes" rows="2" placeholder="A thought, a win, or anything on your mind…"></textarea></label>
+          <div class="checkin-footer"><span class="muted small" id="checkinStatus">Your check-in is just for you.</span><button class="primary-button" id="saveCheckin" type="button">Save my check-in</button></div>
+        </section>
+
+        <div class="section-heading"><h2>Your day at a glance</h2><span class="subtle" id="homeDateLabel">Today</span></div>
+        <div class="quick-grid">
+          <button class="quick-card pink" data-go="food"><span class="quick-icon">♡</span><b>Food journal</b><small>Log a meal</small></button>
+          <button class="quick-card yellow" data-go="body"><span class="quick-icon">◌</span><b>My body</b><small>Measurements & progress</small></button>
+          <button class="quick-card sage" data-go="move"><span class="quick-icon">↗</span><b>Movement</b><small>Record activity</small></button>
+          <button class="quick-card blue" data-go="plan"><span class="quick-icon">▤</span><b>Meal plan</b><small>Plan your week</small></button>
+        </div>
+        <div class="soft-card">
+          <div class="section-heading"><h2>A gentle reminder</h2><span class="tiny-heart">♡</span></div>
+          <p class="reminder">Progress isn't all-or-nothing. Every small choice is part of your journey.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-food">
+        <div class="page-heading"><h1>Food journal</h1><p class="muted">A look at your day, one meal at a time.</p></div>
+        <div class="chart-card">
+          <div class="section-heading"><h2>Daily calorie breakdown</h2><span class="subtle" id="chartTotalLabel">0 kcal</span></div>
+          <div class="chart-layout">
+            <div class="pie-wrap"><div class="pie-chart" id="mealPie"><div class="pie-hole"><strong id="pieTotal">0</strong><span>calories</span></div></div></div>
+            <div class="legend" id="mealLegend"></div>
+          </div>
+          <p class="chart-hint">Tap a meal below to see what you've logged.</p>
+        </div>
+        <div class="section-heading meal-title"><h2>Meals</h2><button class="text-button" id="addFoodTop">＋ Add food</button></div>
+        <div id="mealCards" class="meal-list"></div>
+        <div class="soft-card goal-card">
+          <div><span class="eyebrow">daily goal</span><h2><span id="foodGoalLabel">2,000</span> kcal</h2></div>
+          <label class="goal-edit">Edit goal <input id="calorieGoal" type="number" min="500" max="6000" step="50" value="2000"></label>
+        </div>
+      </section>
+
+      <section class="page" id="page-plan">
+        <div class="page-heading"><h1>Meal plan</h1><p class="muted">A little planning can make the week feel easier.</p></div>
+        <div class="soft-card"><h2>This week's plan</h2><p class="muted">Your meal planner is ready for your favourite meals and recipes.</p><button class="primary-button" id="addPlan">＋ Add a meal idea</button></div>
+        <div id="planList" class="plan-list"></div>
+        <div class="soft-card"><h2>Shopping list</h2><p class="muted">Add ingredients as you plan meals. Your list will live here.</p><textarea id="shoppingNotes" placeholder="Add shopping items…"></textarea><button class="secondary-button" id="saveShopping">Save shopping list</button></div>
+      </section>
+
+      <section class="page" id="page-move">
+        <div class="page-heading"><h1>Movement</h1><p class="muted">It all counts. Find what feels good today.</p></div>
+        <div class="soft-card"><h2>Log an activity</h2><div class="form-grid"><label>Activity<input id="activityName" placeholder="e.g. Walking"></label><label>Minutes<input id="activityMinutes" type="number" min="1" placeholder="30"></label></div><button class="primary-button" id="addActivity">＋ Save activity</button></div>
+        <div class="section-heading"><h2>Recent movement</h2></div><div id="activityList" class="meal-list"></div>
+      </section>
+
+      <section class="page" id="page-body">
+        <div class="page-heading"><h1>My Body</h1><p class="muted">Your progress, one check-in at a time.</p></div>
+
+        <div class="soft-card weighin-card">
+          <div class="section-heading"><div><h2>Fortnightly weigh-in</h2><p class="muted">Add a new check-in every two weeks.</p></div></div>
+          <div class="weighin-inputs">
+            <label>Current weight (kg)<input id="weight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 113.0" inputmode="decimal"></label>
+            <label>Goal weight (kg)<input id="goalWeight" type="number" min="1" max="500" step="0.1" placeholder="e.g. 80" inputmode="decimal"></label>
+          </div>
+          <button class="primary-button full" id="saveWeighIn">＋ Save weigh-in</button>
+          <p class="muted small" id="weighInStatus">Your weigh-ins are saved on this device.</p>
+        </div>
+
+        <div class="soft-card">
+          <div class="section-heading"><div><h2>Weight progress</h2><p class="muted">Each bar represents a saved weigh-in.</p></div></div>
+          <div class="weight-summary" id="weightSummary"></div>
+          <div id="weightChart" class="weight-chart"><p class="history-empty">Your first weigh-in will appear here.</p></div>
+        </div>
+
+        <div class="soft-card">
+          <div class="section-heading"><h2>Your measurements</h2><button class="text-button" id="saveMeasurements">Save</button></div>
+          <div class="measurement-grid">
+            <label>Height (cm)<input id="height" type="number" placeholder="163" inputmode="decimal"></label>
+            <label>Chest (cm)<input id="chest" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Waist (cm)<input id="waist" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Hips (cm)<input id="hips" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Thigh (cm)<input id="thigh" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+            <label>Arm (cm)<input id="arm" type="number" step="0.1" placeholder="—" inputmode="decimal"></label>
+          </div>
+          <p class="muted small" id="measurementStatus">Your measurements are saved on this device.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item selected" data-tab="today"><span>⌂</span><small>Today</small></button>
+      <button class="nav-item" data-tab="food"><span>♡</span><small>Food</small></button>
+      <button class="nav-item" data-tab="plan"><span>▤</span><small>Plan</small></button>
+      <button class="nav-item" data-tab="move"><span>↗</span><small>Move</small></button>
+      <button class="nav-item" data-tab="body"><span>◯</span><small>My Body</small></button>
+    </nav>
+  </div>
+
+  <dialog id="foodDialog">
+    <form method="dialog" id="foodForm">
+      <div class="dialog-head"><div><span class="eyebrow">ADD TO YOUR JOURNAL</span><h2>What did you have?</h2></div><button class="close-button" value="cancel" aria-label="Close">×</button></div>
+      <label>Meal<select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></label>
+      <label>Food or drink<input id="foodName" placeholder="e.g. Scrambled eggs on toast" required></label>
+      <label>Calories (kcal)<input id="foodCalories" type="number" min="0" max="5000" placeholder="350" required></label>
+      <button class="primary-button full" id="saveFood" value="default">Add to food journal</button>
+    </form>
+  </dialog>
+  <dialog id="mealDialog"><div class="dialog-head"><div><span class="eyebrow">MEAL DETAILS</span><h2 id="mealDialogTitle">Breakfast</h2></div><button class="close-button" id="closeMealDialog">×</button></div><div id="mealDialogItems"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
